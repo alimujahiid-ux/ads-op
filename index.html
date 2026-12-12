@@ -3,17 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ad Ops Lab — GPT Test Page</title>
+  <title>Long-Form Ad Ops Test Article — Daily Dispatch</title>
   <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
   <script>
     window.googletag = window.googletag || { cmd: [] };
     googletag.cmd.push(function () {
       googletag
-        .defineSlot('/6355419/Travel/europe/france/paris', [300, 250], 'gpt-slot-top')
+        .defineSlot('/6355419/Travel/europe/france/paris', [[728, 90], [300, 250]], 'slot-header')
         .addService(googletag.pubads());
 
       googletag
-        .defineSlot('/6355419/Travel/europe/france/paris', [300, 250], 'gpt-slot-mid')
+        .defineSlot('/6355419/Travel/europe/france/paris', [300, 250], 'slot-mid-article')
+        .addService(googletag.pubads());
+
+      googletag
+        .defineSlot('/6355419/Travel/europe/france/paris', [300, 600], 'slot-sidebar-sticky')
+        .addService(googletag.pubads());
+
+      googletag
+        .defineSlot('/6355419/Travel/europe/france/paris', [300, 250], 'slot-footer')
         .addService(googletag.pubads());
 
       googletag.pubads().enableSingleRequest();
@@ -21,43 +29,184 @@
     });
   </script>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 780px;
-      margin: 40px auto;
-      padding: 0 16px;
-      line-height: 1.6;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #1c1e21;
+      background: #ffffff;
+      line-height: 1.75;
     }
-    .ad-slot {
-      margin: 24px 0;
+    header, nav, main, footer {
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .topbar {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: #111827; }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 0.95rem; }
+    .nav-links a { text-decoration: none; color: #374151; }
+    .debug-btn {
+      padding: 6px 12px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .slot-zone {
+      display: flex;
+      justify-content: center;
+      margin: 24px auto;
+      min-height: 50px;
+    }
+    .layout {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 36px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+    article h1 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-top: 0;
+    }
+    article h2 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.35rem;
+      margin-top: 32px;
+    }
+    .sidebar-inner {
+      position: sticky;
+      top: 24px;
+    }
+    footer {
+      border-top: 1px solid #e5e7eb;
+      margin-top: 48px;
+      padding: 28px 20px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+    /* Highlight mode only when toggled for debugging */
+    body.adops-outline [id^="slot-"] {
+      outline: 2px dashed #2563eb;
+      background: rgba(37, 99, 235, 0.04);
     }
   </style>
 </head>
 <body>
-  <h1>Ad Ops Sandbox — Live GPT Test</h1>
-  <p>Testing Google Publisher Tag slot definition, rendering, and ?googfc diagnostics.</p>
+  <header class="topbar">
+    <a class="brand" href="index.html">Daily Dispatch</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="article-longform.html">Long-Form Story</a>
+      <a href="category-tech.html">Tech</a>
+      <button class="debug-btn" type="button" onclick="toggleSlotOutline()">Outline Slots</button>
+    </nav>
+  </header>
 
-  <!-- Slot 1 -->
-  <div id="gpt-slot-top" class="ad-slot">
-    <script>
-      googletag.cmd.push(function () {
-        googletag.display('gpt-slot-top');
-      });
-    </script>
+  <div id="slot-header" class="slot-zone">
+    <script>googletag.cmd.push(function () { googletag.display('slot-header'); });</script>
   </div>
 
-  <p>
-    Use this page to observe how Google Publisher Tag fetches test creatives, logs page request
-    events, and reports slot status inside the Google Publisher Console.
-  </p>
+  <div class="layout">
+    <main>
+      <article>
+        <p style="color:#6b7280; font-family:system-ui,sans-serif; font-size:0.9rem;">
+          Ad Operations Lab · Long-Form Scroll &amp; Viewability Test
+        </p>
+        <h1>How Long-Form Editorial Pages Affect Viewability, Lazy Loading, and Ad Pacing</h1>
 
-  <!-- Slot 2 -->
-  <div id="gpt-slot-mid" class="ad-slot">
-    <script>
-      googletag.cmd.push(function () {
-        googletag.display('gpt-slot-mid');
-      });
-    </script>
+        <p>
+          Long-form articles behave very differently from short news briefs when it comes to ad delivery.
+          A reader might open a 1,500-word feature, pause in the opening paragraphs, and scroll steadily
+          for three or four minutes—or bounce after the first two screens. For ad operations teams, that
+          scroll depth determines whether mid-article and lower-page slots ever enter the viewport long
+          enough to count as viewable impressions.
+        </p>
+
+        <h2>1. Above-the-Fold vs. Below-the-Fold Behavior</h2>
+        <p>
+          Top placements often receive high impression volume simply because every page load passes near
+          them, yet viewability can still suffer if a creative loads slowly or gets pushed down by tall
+          headers and navigation bars. Lower placements see fewer total impressions because fewer readers
+          scroll all the way down, but engaged readers who reach them often view them for longer stretches.
+        </p>
+        <p>
+          When auditing a site in Google Publisher Console with <code>?googfc</code>, pay attention to
+          which slots fetch immediately on page load versus which ones sit further down the document.
+          Comparing fetch timing against actual scroll position helps explain why a page might record
+          plenty of ad requests while lower slots lag in rendered or viewable impressions.
+        </p>
+
+        <div id="slot-mid-article" class="slot-zone">
+          <script>googletag.cmd.push(function () { googletag.display('slot-mid-article'); });</script>
+        </div>
+
+        <h2>2. Preventing Layout Shifts During Creative Render</h2>
+        <p>
+          One of the most common friction points between editorial design and ad trafficking happens when
+          an ad container changes height unexpectedly after surrounding text has already been painted. If
+          a reader is mid-sentence and a slot expands or collapses abruptly, it hurts both reading comfort
+          and accidental click accuracy.
+        </p>
+        <p>
+          Testing across desktop and mobile widths lets you see how multi-size slot definitions behave
+          when different creative dimensions return. A container sized cleanly for its expected ad
+          formats keeps the article body steady while still letting you inspect iframe rendering, creative
+          dimensions, and timing details in the console.
+        </p>
+
+        <h2>3. Multi-Page Navigation and State Across Views</h2>
+        <p>
+          Real publisher traffic rarely stops at a single URL. Visitors jump from a homepage to a story,
+          click into a topic section, and reopen pages in new tabs. Having multiple linked HTML pages in
+          your test set lets you practice checking whether slot IDs remain unique per page, whether
+          navigation links work cleanly, and how each template behaves under <code>?googfc</code>.
+        </p>
+        <p>
+          As you expand your lab, try creating two or three distinct page templates—such as a dense
+          multi-section guide, a shorter news post, and a category index—so you can compare slot counts,
+          console warnings, and load behavior side by side.
+        </p>
+      </article>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div id="slot-sidebar-sticky" class="slot-zone">
+          <script>googletag.cmd.push(function () { googletag.display('slot-sidebar-sticky'); });</script>
+        </div>
+      </div>
+    </aside>
   </div>
+
+  <div id="slot-footer" class="slot-zone">
+    <script>googletag.cmd.push(function () { googletag.display('slot-footer'); });</script>
+  </div>
+
+  <footer>
+    Ad Ops Sandbox · Static HTML + GPT Testing Environment
+  </footer>
+
+  <script>
+    function toggleSlotOutline() {
+      document.body.classList.toggle('adops-outline');
+    }
+  </script>
 </body>
 </html>
