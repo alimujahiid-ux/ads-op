@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Long-Form Ad Ops Test Article — Daily Dispatch</title>
+  <title>Northbridge Journal — Digital Publishing &amp; Ad Ops Test Site</title>
   <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
   <script>
     window.googletag = window.googletag || { cmd: [] };
     googletag.cmd.push(function () {
       googletag
-        .defineSlot('/6355419/Travel/europe/france/paris', [[728, 90], [300, 250]], 'slot-header')
+        .defineSlot('/6355419/Travel/europe/france/paris', [[728, 90], [300, 250]], 'slot-home-top')
         .addService(googletag.pubads());
 
       googletag
-        .defineSlot('/6355419/Travel/europe/france/paris', [300, 250], 'slot-mid-article')
+        .defineSlot('/6355419/Travel/europe/france/paris', [300, 250], 'slot-home-mid')
         .addService(googletag.pubads());
 
       googletag
-        .defineSlot('/6355419/Travel/europe/france/paris', [300, 600], 'slot-sidebar-sticky')
+        .defineSlot('/6355419/Travel/europe/france/paris', [300, 600], 'slot-home-rail')
         .addService(googletag.pubads());
 
       googletag
-        .defineSlot('/6355419/Travel/europe/france/paris', [300, 250], 'slot-footer')
+        .defineSlot('/6355419/Travel/europe/france/paris', [300, 250], 'slot-home-bottom')
         .addService(googletag.pubads());
 
       googletag.pubads().enableSingleRequest();
@@ -33,179 +33,293 @@
     body {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      color: #1c1e21;
+      color: #18181b;
       background: #ffffff;
-      line-height: 1.75;
+      line-height: 1.7;
     }
-    header, nav, main, footer {
-      font-family: system-ui, -apple-system, sans-serif;
+    header, nav, main, aside, footer {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .topbar {
-      border-bottom: 1px solid #e5e7eb;
-      padding: 14px 24px;
+    .site-header {
+      border-bottom: 1px solid #e4e4e7;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 12px;
     }
-    .brand { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: #111827; }
-    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 0.95rem; }
-    .nav-links a { text-decoration: none; color: #374151; }
-    .debug-btn {
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #09090b;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    .nav-group a {
+      color: #3f3f46;
+      text-decoration: none;
+    }
+    .nav-group a:hover,
+    .nav-group a.active {
+      color: #09090b;
+      font-weight: 600;
+    }
+    .debug-toggle {
+      border: 1px solid #d4d4d8;
+      background: #fafafa;
+      color: #27272a;
       padding: 6px 12px;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
       border-radius: 6px;
-      cursor: pointer;
       font-size: 0.85rem;
+      cursor: pointer;
     }
-    .slot-zone {
+    .debug-toggle:hover {
+      background: #f4f4f5;
+    }
+    .ad-slot {
       display: flex;
       justify-content: center;
+      align-items: center;
       margin: 24px auto;
-      min-height: 50px;
+      max-width: 100%;
     }
-    .layout {
-      max-width: 1120px;
-      margin: 24px auto;
+    .page-grid {
+      max-width: 1160px;
+      margin: 28px auto;
       padding: 0 20px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 320px;
       gap: 36px;
     }
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
+    @media (max-width: 920px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
     }
-    article h1 {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 2.1rem;
+    .lead-story {
+      border-bottom: 1px solid #e4e4e7;
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #52525b;
+      margin-bottom: 8px;
+    }
+    .lead-story h1 {
+      font-size: 2rem;
       line-height: 1.2;
-      margin-top: 0;
+      margin: 0 0 12px;
+      color: #09090b;
     }
-    article h2 {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 1.35rem;
-      margin-top: 32px;
+    .meta {
+      font-size: 0.88rem;
+      color: #71717a;
+      margin-bottom: 14px;
     }
-    .sidebar-inner {
+    .story-list {
+      display: grid;
+      gap: 24px;
+    }
+    .story-card {
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f4f4f5;
+    }
+    .story-card h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin: 4px 0 8px;
+    }
+    .story-card h2 a {
+      color: #09090b;
+      text-decoration: none;
+    }
+    .story-card h2 a:hover {
+      text-decoration: underline;
+    }
+    .sidebar-box {
+      background: #fafafa;
+      border: 1px solid #e4e4e7;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .sidebar-box h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+    .sidebar-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .sidebar-box li {
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+    .sidebar-box a {
+      color: #27272a;
+      text-decoration: none;
+    }
+    .sidebar-box a:hover {
+      text-decoration: underline;
+    }
+    .sticky-slot {
       position: sticky;
-      top: 24px;
+      top: 76px;
     }
-    footer {
-      border-top: 1px solid #e5e7eb;
+    .site-footer {
+      border-top: 1px solid #e4e4e7;
       margin-top: 48px;
       padding: 28px 20px;
       text-align: center;
-      color: #6b7280;
       font-size: 0.9rem;
+      color: #71717a;
     }
-    /* Highlight mode only when toggled for debugging */
-    body.adops-outline [id^="slot-"] {
+    body.show-slots [id^="slot-"] {
       outline: 2px dashed #2563eb;
       background: rgba(37, 99, 235, 0.04);
+      min-height: 90px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html">Daily Dispatch</a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="article-longform.html">Long-Form Story</a>
-      <a href="category-tech.html">Tech</a>
-      <button class="debug-btn" type="button" onclick="toggleSlotOutline()">Outline Slots</button>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Northbridge Journal</a>
+      <nav class="nav-group" aria-label="Primary Navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="article.html">Long-Form Feature</a>
+        <a href="guides.html">Operations Guides</a>
+        <button type="button" class="debug-toggle" onclick="toggleSlots()">Highlight Slots</button>
+      </nav>
+    </div>
   </header>
 
-  <div id="slot-header" class="slot-zone">
-    <script>googletag.cmd.push(function () { googletag.display('slot-header'); });</script>
+  <div id="slot-home-top" class="ad-slot">
+    <script>
+      googletag.cmd.push(function () {
+        googletag.display('slot-home-top');
+      });
+    </script>
   </div>
 
-  <div class="layout">
+  <div class="page-grid">
     <main>
-      <article>
-        <p style="color:#6b7280; font-family:system-ui,sans-serif; font-size:0.9rem;">
-          Ad Operations Lab · Long-Form Scroll &amp; Viewability Test
+      <section class="lead-story">
+        <div class="kicker">Front Page · Publishing &amp; Delivery</div>
+        <h1>Designing Clean Editorial Layouts for Reliable Ad Delivery and Viewability</h1>
+        <div class="meta">Updated December 2026 · Editorial &amp; Ad Operations Desk</div>
+        <p>
+          Modern content sites balance two priorities on every page view: giving readers a calm,
+          readable layout and giving ad servers predictable containers that load without visual
+          clutter. When test pages rely on noisy placeholder boxes, it is easy to overlook subtle
+          spacing, scroll depth, and rendering issues that only show up on real pages.
         </p>
-        <h1>How Long-Form Editorial Pages Affect Viewability, Lazy Loading, and Ad Pacing</h1>
+        <p>
+          Use this multi-page test site to move between a standard front page, a long-form feature
+          story, and a multi-section technical guide while inspecting slot behavior with
+          <code>?googfc</code> and browser developer tools.
+        </p>
+        <p><a href="article.html">Read the full long-form feature story →</a></p>
+      </section>
 
-        <p>
-          Long-form articles behave very differently from short news briefs when it comes to ad delivery.
-          A reader might open a 1,500-word feature, pause in the opening paragraphs, and scroll steadily
-          for three or four minutes—or bounce after the first two screens. For ad operations teams, that
-          scroll depth determines whether mid-article and lower-page slots ever enter the viewport long
-          enough to count as viewable impressions.
-        </p>
+      <div id="slot-home-mid" class="ad-slot">
+        <script>
+          googletag.cmd.push(function () {
+            googletag.display('slot-home-mid');
+          });
+        </script>
+      </div>
 
-        <h2>1. Above-the-Fold vs. Below-the-Fold Behavior</h2>
-        <p>
-          Top placements often receive high impression volume simply because every page load passes near
-          them, yet viewability can still suffer if a creative loads slowly or gets pushed down by tall
-          headers and navigation bars. Lower placements see fewer total impressions because fewer readers
-          scroll all the way down, but engaged readers who reach them often view them for longer stretches.
-        </p>
-        <p>
-          When auditing a site in Google Publisher Console with <code>?googfc</code>, pay attention to
-          which slots fetch immediately on page load versus which ones sit further down the document.
-          Comparing fetch timing against actual scroll position helps explain why a page might record
-          plenty of ad requests while lower slots lag in rendered or viewable impressions.
-        </p>
+      <section class="story-list">
+        <article class="story-card">
+          <div class="kicker">Long-Form Scroll Test</div>
+          <h2><a href="article.html">What Happens to Viewability and Pacing Across a 1,600-Word Story?</a></h2>
+          <p>
+            Long articles test how readers scroll past mid-article placements, how lower-page slots
+            perform compared to top units, and how layout stability holds up during reading sessions.
+          </p>
+        </article>
 
-        <div id="slot-mid-article" class="slot-zone">
-          <script>googletag.cmd.push(function () { googletag.display('slot-mid-article'); });</script>
-        </div>
+        <article class="story-card">
+          <div class="kicker">Multi-Section Reference</div>
+          <h2><a href="guides.html">Troubleshooting Missing DIVs, Unfilled Slots, and Tag Warnings</a></h2>
+          <p>
+            A structured reference page with several distinct sections and lower-page scroll depth for
+            practicing slot diagnostics, console inspection, and delivery checks.
+          </p>
+        </article>
 
-        <h2>2. Preventing Layout Shifts During Creative Render</h2>
-        <p>
-          One of the most common friction points between editorial design and ad trafficking happens when
-          an ad container changes height unexpectedly after surrounding text has already been painted. If
-          a reader is mid-sentence and a slot expands or collapses abruptly, it hurts both reading comfort
-          and accidental click accuracy.
-        </p>
-        <p>
-          Testing across desktop and mobile widths lets you see how multi-size slot definitions behave
-          when different creative dimensions return. A container sized cleanly for its expected ad
-          formats keeps the article body steady while still letting you inspect iframe rendering, creative
-          dimensions, and timing details in the console.
-        </p>
+        <article class="story-card">
+          <div class="kicker">Site Architecture</div>
+          <h2><a href="article.html">Keeping Sandbox Environments Separate From Live Production Sites</a></h2>
+          <p>
+            Running dedicated test pages on a separate host lets you experiment freely with tag
+            placements, viewability checks, and page structures without affecting live traffic.
+          </p>
+        </article>
+      </section>
 
-        <h2>3. Multi-Page Navigation and State Across Views</h2>
-        <p>
-          Real publisher traffic rarely stops at a single URL. Visitors jump from a homepage to a story,
-          click into a topic section, and reopen pages in new tabs. Having multiple linked HTML pages in
-          your test set lets you practice checking whether slot IDs remain unique per page, whether
-          navigation links work cleanly, and how each template behaves under <code>?googfc</code>.
-        </p>
-        <p>
-          As you expand your lab, try creating two or three distinct page templates—such as a dense
-          multi-section guide, a shorter news post, and a category index—so you can compare slot counts,
-          console warnings, and load behavior side by side.
-        </p>
-      </article>
+      <div id="slot-home-bottom" class="ad-slot">
+        <script>
+          googletag.cmd.push(function () {
+            googletag.display('slot-home-bottom');
+          });
+        </script>
+      </div>
     </main>
 
     <aside class="sidebar">
-      <div class="sidebar-inner">
-        <div id="slot-sidebar-sticky" class="slot-zone">
-          <script>googletag.cmd.push(function () { googletag.display('slot-sidebar-sticky'); });</script>
+      <div class="sidebar-box">
+        <h3>Test Pages in This Lab</h3>
+        <ul>
+          <li><a href="index.html">Home Page (Overview &amp; Cards)</a></li>
+          <li><a href="article.html">Long-Form Article (Deep Scroll)</a></li>
+          <li><a href="guides.html">Operations Guides (Multi-Section)</a></li>
+        </ul>
+      </div>
+
+      <div class="sticky-slot">
+        <div id="slot-home-rail" class="ad-slot">
+          <script>
+            googletag.cmd.push(function () {
+              googletag.display('slot-home-rail');
+            });
+          </script>
         </div>
       </div>
     </aside>
   </div>
 
-  <div id="slot-footer" class="slot-zone">
-    <script>googletag.cmd.push(function () { googletag.display('slot-footer'); });</script>
-  </div>
-
-  <footer>
-    Ad Ops Sandbox · Static HTML + GPT Testing Environment
+  <footer class="site-footer">
+    Northbridge Journal · Standalone Static Test Site for Ad Operations Practice
   </footer>
 
   <script>
-    function toggleSlotOutline() {
-      document.body.classList.toggle('adops-outline');
+    function toggleSlots() {
+      document.body.classList.toggle('show-slots');
     }
   </script>
 </body>
